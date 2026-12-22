@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "bash": "pnpm lint --fix",
+        "powershell": "pnpm lint --fix",
+        "timeoutSec": 60
+      }
+    ]
+  }
+}
