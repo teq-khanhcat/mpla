@@ -8,10 +8,9 @@ A group outing planner. Next.js (App Router), TypeScript, Postgres, Gemini API, 
 - `docs/architecture.md`: data model, API, split between code and model
 
 ## Commands
-(Update after the project is initialized.)
-- Run: `npm run dev`
-- Test: `npm test`
-- Check: `npm run lint` and `npx tsc --noEmit`
+- Run: `pnpm dev`
+- Test: `pnpm test`
+- Check: `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`
 
 ## How to work
 1. Propose a short plan and wait for approval before changing code.
@@ -35,6 +34,15 @@ A group outing planner. Next.js (App Router), TypeScript, Postgres, Gemini API, 
 - Edit a test just to make it pass.
 - Add libraries or change the schema without approval.
 - Use paid services.
+
+## Environment limits (these override the Next.js block below)
+- `node_modules/next/dist/docs/` is blocked by company policy. Do not try to read it,
+  and do not stop work because it is unavailable.
+- Instead, follow the patterns already in this repo, fix every deprecation warning that
+  lint or the build reports (e.g. use `preload` instead of the deprecated `priority`),
+  and ask me when unsure about a Next.js API.
+- Do not read, create or edit `.env*` files. Tell me what to put there instead.
+- Do not upgrade Next.js or other dependencies without approval.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
