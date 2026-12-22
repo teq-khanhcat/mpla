@@ -5,6 +5,7 @@ Work from top to bottom. A task is done when it meets its criteria, tests and li
 ## Phase 1: Thin slice
 - [ ] **T1. Initialize the project** (Next.js, strict TypeScript, lint, Vitest, `.env.example`). Done when: `npm run dev` and `npm test` work.
 - [ ] **T2. Try a model call** through `src/lib/model.ts`. Done when: a Vietnamese input returns JSON matching the Zod schema, and errors and timeouts are handled.
+- [x] **T2b. Visual foundation.** Done when: `src/theme.ts` holds the palette, typography and shape from `docs/design.md`; Be Vietnam Pro loads through `next/font`; PageLayout, SectionCard, PrimaryButton, OutlineButton, FormField and ChipSelect exist in `src/components/`; the home page uses these; lint, type-check, test and build pass.
 - [ ] **T3. End-to-end slice** with 5 sample places. Done when: entering a budget and time shows one itinerary on screen.
 
 ## Phase 2: Core

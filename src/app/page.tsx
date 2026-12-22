@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Alert from "@mui/material/Alert";
-import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import CircularProgress from "@mui/material/CircularProgress";
 import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import { FormField } from "@/components/FormField";
+import { PageLayout } from "@/components/PageLayout";
+import { PrimaryButton } from "@/components/PrimaryButton";
+import { SectionCard } from "@/components/SectionCard";
 import { createItinerary, type Itinerary } from "@/lib/planner";
 
 export default function Home() {
@@ -44,22 +42,16 @@ export default function Home() {
   }
 
   return (
-    <Stack component="main" spacing={3} sx={{ maxWidth: 720, mx: "auto", p: 3, width: "100%" }}>
-      <Stack spacing={1}>
-        <Typography component="h1" variant="h3">
-          Đi đâu cùng nhau?
-        </Typography>
-        <Typography color="text.secondary">
-          Nhập ngân sách và thời gian để nhận một lịch trình mẫu ở Quận 1.
-        </Typography>
-      </Stack>
-
-      <Card component="form" onSubmit={handleSubmit}>
-        <CardContent>
+    <PageLayout
+      description="Nhập ngân sách và thời gian để nhận một lịch trình mẫu ở Quận 1."
+      maxWidth="results"
+      title="Đi đâu cùng nhau?"
+    >
+      <form onSubmit={handleSubmit}>
+        <SectionCard>
           <Stack spacing={2}>
-            <TextField
+            <FormField
               required
-              fullWidth
               label="Ngày đi"
               type="date"
               value={date}
@@ -68,9 +60,8 @@ export default function Home() {
               }}
               slotProps={{ inputLabel: { shrink: true } }}
             />
-            <TextField
+            <FormField
               required
-              fullWidth
               label="Ngân sách mỗi người (VND)"
               type="number"
               slotProps={{ htmlInput: { min: 0, step: 1000 } }}
@@ -80,9 +71,8 @@ export default function Home() {
               }}
             />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-              <TextField
+              <FormField
                 required
-                fullWidth
                 label="Từ"
                 type="time"
                 value={startTime}
@@ -91,9 +81,8 @@ export default function Home() {
                 }}
                 slotProps={{ inputLabel: { shrink: true } }}
               />
-              <TextField
+              <FormField
                 required
-                fullWidth
                 label="Đến"
                 type="time"
                 value={endTime}
@@ -103,41 +92,45 @@ export default function Home() {
                 slotProps={{ inputLabel: { shrink: true } }}
               />
             </Stack>
-            <Button disabled={isSubmitting} type="submit" variant="contained" size="large">
-              {isSubmitting ? <CircularProgress color="inherit" size={24} /> : "Tạo lịch trình"}
-            </Button>
+            <PrimaryButton isLoading={isSubmitting} type="submit">
+              Tạo lịch trình
+            </PrimaryButton>
           </Stack>
-        </CardContent>
-      </Card>
+        </SectionCard>
+      </form>
 
-      {error && <Alert severity="error">{error}</Alert>}
-      {itinerary && (
-        <Card>
-          <CardContent>
-            <Stack spacing={2}>
-              <Typography component="h2" variant="h5">
-                Lịch trình gợi ý
-              </Typography>
-              {itinerary.stops.map((stop) => (
-                <Stack key={stop.place.id} spacing={0.5}>
-                  <Typography variant="subtitle1">
-                    {stop.arrive} - {stop.leave}: {stop.place.name}
-                  </Typography>
-                  <Typography color="text.secondary" variant="body2">
-                    {stop.place.category} · Ước tính {stop.place.priceVnd.toLocaleString("vi-VN")} ₫
-                  </Typography>
-                </Stack>
-              ))}
-              <Typography>
-                Tổng chi phí ước tính: {itinerary.costVnd.toLocaleString("vi-VN")} ₫/người
-              </Typography>
-              <Typography color="text.secondary" variant="body2">
-                Thời gian di chuyển ước tính giữa các điểm: {itinerary.travelMinutes} phút
-              </Typography>
-            </Stack>
-          </CardContent>
-        </Card>
+      {error && (
+        <SectionCard>
+          <Typography aria-live="polite" color="error" role="alert">
+            {error}
+          </Typography>
+        </SectionCard>
       )}
-    </Stack>
+      {itinerary && (
+        <SectionCard>
+          <Stack spacing={2}>
+            <Typography component="h2" variant="h2">
+              Lịch trình gợi ý
+            </Typography>
+            {itinerary.stops.map((stop) => (
+              <Stack key={stop.place.id} spacing={0.5}>
+                <Typography component="h3" variant="subtitle1">
+                  {stop.arrive} - {stop.leave}: {stop.place.name}
+                </Typography>
+                <Typography color="text.secondary" variant="body2">
+                  {stop.place.category} · Ước tính {stop.place.priceVnd.toLocaleString("vi-VN")} ₫
+                </Typography>
+              </Stack>
+            ))}
+            <Typography>
+              Tổng chi phí ước tính: {itinerary.costVnd.toLocaleString("vi-VN")} ₫/người
+            </Typography>
+            <Typography color="text.secondary" variant="body2">
+              Thời gian di chuyển ước tính giữa các điểm: {itinerary.travelMinutes} phút
+            </Typography>
+          </Stack>
+        </SectionCard>
+      )}
+    </PageLayout>
   );
 }
