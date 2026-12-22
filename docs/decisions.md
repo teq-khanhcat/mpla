@@ -12,6 +12,7 @@ Each entry: what was chosen, why, and the trade-off. If you change your mind, ad
 | 5 | Code filters and validates, the model only picks and orders | Less made-up output, budgets stay private | Less model autonomy, closer to a pipeline than an agent | proposed |
 | 6 | No accounts, use links and tokens | Joining a group is quick | Losing the organizer link means losing control | proposed |
 | 7 | Budget follows the lowest in the group | Everyone can afford it | Fewer options | proposed |
+| 8 | Drizzle ORM + `postgres` driver, Postgres local for dev | Schema in TypeScript, migrations, lightweight | Smaller community than Prisma | decided |
 
 ## Agent mistakes
 

@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 920" width="1640" height="920" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9E2"/><stop offset="0.45" stop-color="#FFF3F0"/><stop offset="1" stop-color="#FFFBF6"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDF3E2"/><stop offset="0.35" stop-color="#F0FBF6"/><stop offset="1" stop-color="#FFFBF6"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3E3FF"/><stop offset="0.35" stop-color="#EEF4FF"/><stop offset="1" stop-color="#FFFBF6"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDB8"/><stop offset="0.4" stop-color="#FFF8E3"/><stop offset="1" stop-color="#FFFBF6"/></linearGradient>
+    <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7458EA"/><stop offset="1" stop-color="#5F43D6"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1ECFF"/><stop offset="0.5" stop-color="#FDF1F5"/><stop offset="1" stop-color="#EAF5FF"/></linearGradient>
+    <path id="star" d="M0,-11 L3.2,-3.2 L11,0 L3.2,3.2 L0,11 L-3.2,3.2 L-11,0 L-3.2,-3.2 Z"/>
+    <path id="heart" d="M0,4 C-8,-4 -14,3 0,13 C14,3 8,-4 0,4 Z"/>
+  </defs>
+
+  <style>
+    text { font-family: 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif; fill: #241F3A; font-size: 14px; }
+    .b { font-weight: 700; }
+    .h1 { font-size: 22px; font-weight: 700; }
+    .h2 { font-size: 18px; font-weight: 700; }
+    .c { font-size: 11px; fill: #6B6785; }
+    .lbl { font-size: 12px; fill: #6B6785; }
+    .m { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .frame { stroke: #D9D2EE; stroke-width: 2; }
+    .field { fill: #FFFFFF; stroke: #E8E3F3; stroke-width: 1.5; }
+    .card { fill: #FFFFFF; stroke: #E8E3F3; stroke-width: 1.5; }
+    .map { fill: #D9E6FF; }
+    .route { fill: none; stroke: #6B4FE0; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .line { stroke: #6B4FE0; stroke-width: 2; stroke-linecap: round; }
+    .dotc { stroke: #6B4FE0; stroke-width: 2; }
+    .hint { fill: #E8E3F3; }
+    .cp { fill: #FFE0E6; stroke: #FF91A4; stroke-width: 1.5; }
+    .cb { fill: #FFF1C4; stroke: #FFD166; stroke-width: 1.5; }
+    .cm { fill: #D6F5E8; stroke: #75D9B0; stroke-width: 1.5; }
+    .cs { fill: #DDE9FF; stroke: #A8C7FF; stroke-width: 1.5; }
+    .cx { fill: #F4EEFF; stroke: #CFC3F5; stroke-width: 1.5; }
+    .chipd { fill: none; stroke: #6B4FE0; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .chipo { fill: #FFFFFF; stroke: #D9D2EE; stroke-width: 1.5; }
+    .ct { font-size: 12px; }
+
+    .a { transform-box: fill-box; transform-origin: center; }
+    .rise { animation: riseL 9s ease-out infinite both; }
+    .pop { animation: popL 9s cubic-bezier(.3,1.4,.5,1) infinite both; }
+    .float { animation: float 4s ease-in-out infinite; }
+    .float2 { animation: float 5.5s ease-in-out infinite reverse; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    .twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+    .shim { animation: shimmer 1.6s ease-in-out infinite; }
+    .drawl { animation: drawL 9s ease-in-out infinite both; }
+    .ring { animation: ring 2s ease-out infinite; }
+    .heartup { animation: heartup 2.6s ease-out infinite; }
+    .conf { animation: fall 3.8s linear infinite; }
+    .chk { animation: chk 9s ease-out infinite both; }
+    .blink { animation: blink 4s ease-in-out infinite; }
+
+    @keyframes riseL { 0% { opacity: 0; transform: translateY(14px); } 8% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes popL { 0% { opacity: 0; transform: scale(.5); } 5% { opacity: 1; transform: scale(1.1); } 8% { transform: scale(1); } 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+    @keyframes twinkle { 0%, 100% { opacity: .45; transform: scale(.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(25deg); } }
+    @keyframes shimmer { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+    @keyframes drawL { 0% { stroke-dasharray: 0 600; } 25%, 100% { stroke-dasharray: 600 0; } }
+    @keyframes ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes heartup { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-50px) scale(1.05); opacity: 0; } }
+    @keyframes fall { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 8% { opacity: 1; } 100% { transform: translateY(470px) rotate(540deg); opacity: 0; } }
+    @keyframes chk { 0% { stroke-dasharray: 0 80; } 10%, 100% { stroke-dasharray: 80 0; } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+    @media (prefers-reduced-motion: reduce) { .a, .rise, .pop, .float, .float2, .pulse, .twinkle, .shim, .drawl, .ring, .heartup, .conf, .chk, .blink { animation: none !important; } .ring, .heartup { opacity: 0; } }
+  </style>
+
+  <rect width="1640" height="920" fill="url(#bg)"/>
+  <text x="40" y="28" class="h2">mpla — Wireframe v2 (Candy Pop, có hoạt ảnh)</text>
+
+  <!-- ============ 1. Tạo nhóm ============ -->
+  <text x="40" y="52" class="b">1. Tạo nhóm</text>
+  <rect x="40" y="60" width="360" height="780" rx="36" fill="url(#g1)" class="frame"/>
+  <text x="64" y="92" class="c">9:41</text>
+  <rect x="340" y="84" width="22" height="10" rx="3" fill="#D9D2EE"/>
+  <text x="220" y="140" class="m b" style="font-size:22px;fill:#6B4FE0">mpla</text>
+
+  <ellipse cx="110" cy="178" rx="42" ry="14" fill="#fff" opacity=".85" class="a float2"/>
+  <ellipse cx="338" cy="206" rx="34" ry="12" fill="#fff" opacity=".85" class="a float"/>
+  <g transform="translate(92 236)"><use href="#star" fill="#FFD166" class="a twinkle"/></g>
+  <g transform="translate(352 150)"><use href="#star" fill="#FF91A4" class="a twinkle" style="animation-delay:.8s"/></g>
+  <circle cx="330" cy="262" r="7" fill="#75D9B0" class="a float" style="animation-delay:.4s"/>
+  <circle cx="76" cy="168" r="5" fill="#A8C7FF" class="a float2"/>
+
+  <g transform="translate(220 212)">
+    <g class="a float">
+      <circle cx="-34" cy="-38" r="15" fill="#8067F7"/>
+      <circle cx="34" cy="-38" r="15" fill="#8067F7"/>
+      <circle cx="-34" cy="-38" r="7" fill="#FF91A4"/>
+      <circle cx="34" cy="-38" r="7" fill="#FF91A4"/>
+      <ellipse cx="0" cy="0" rx="54" ry="46" fill="#8067F7"/>
+      <ellipse cx="0" cy="8" rx="36" ry="28" fill="#EFEAFF"/>
+      <g class="a blink"><circle cx="-18" cy="-6" r="6" fill="#241F3A"/><circle cx="18" cy="-6" r="6" fill="#241F3A"/></g>
+      <circle cx="-16" cy="-8" r="2" fill="#fff"/><circle cx="20" cy="-8" r="2" fill="#fff"/>
+      <circle cx="-32" cy="10" r="7" fill="#FF91A4" opacity=".7"/><circle cx="32" cy="10" r="7" fill="#FF91A4" opacity=".7"/>
+      <path d="M-11 8 Q0 22 11 8" fill="none" stroke="#241F3A" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <text x="220" y="282" class="m c" style="font-size:10px">Mascot mẫu · thay bằng ảnh thật</text>
+
+  <g class="a rise" style="animation-delay:.1s">
+    <text x="220" y="316" class="m h1">Cùng lên kế hoạch</text>
+    <text x="220" y="343" class="m h1">cho buổi tối nay nhé!</text>
+    <text x="220" y="368" class="m c">Tạo nhóm để cùng chia sẻ sở thích,</text>
+    <text x="220" y="384" class="m c">chọn địa điểm và chốt kế hoạch nhanh chóng.</text>
+  </g>
+
+  <g class="a rise" style="animation-delay:.3s">
+    <rect x="60" y="404" width="320" height="46" rx="14" class="field"/><circle cx="360" cy="427" r="8" fill="#FFD166"/>
+    <text x="76" y="421" class="c" style="font-size:10px">Tên nhóm</text><text x="76" y="440">Hội bạn Thứ Sáu</text>
+  </g>
+  <g class="a rise" style="animation-delay:.45s">
+    <rect x="60" y="458" width="320" height="46" rx="14" class="field"/><circle cx="360" cy="481" r="8" fill="#FF91A4"/>
+    <text x="76" y="475" class="c" style="font-size:10px">Khu vực</text><text x="76" y="494">Quận 1, TP.HCM</text>
+  </g>
+  <g class="a rise" style="animation-delay:.6s">
+    <rect x="60" y="512" width="320" height="46" rx="14" class="field"/><circle cx="360" cy="535" r="8" fill="#75D9B0"/>
+    <text x="76" y="529" class="c" style="font-size:10px">Ngày đi</text><text x="76" y="548">18/12/2026</text>
+  </g>
+  <g class="a rise" style="animation-delay:.75s">
+    <rect x="60" y="566" width="320" height="46" rx="14" class="field"/><circle cx="360" cy="589" r="8" fill="#A8C7FF"/>
+    <text x="76" y="583" class="c" style="font-size:10px">Khung giờ</text><text x="76" y="602">17:00 – 22:00</text>
+  </g>
+
+  <g class="a pulse">
+    <rect x="60" y="650" width="320" height="52" rx="26" fill="url(#gb)"/>
+    <text x="220" y="682" class="m b" style="font-size:16px;fill:#fff">Tạo nhóm →</text>
+  </g>
+  <rect x="170" y="822" width="100" height="4" rx="2" fill="#D9D2EE"/>
+
+  <!-- ============ 2. Form sở thích ============ -->
+  <text x="440" y="52" class="b">2. Form sở thích thành viên</text>
+  <rect x="440" y="60" width="360" height="780" rx="36" fill="url(#g2)" class="frame"/>
+  <text x="464" y="92" class="c">9:41</text>
+  <rect x="740" y="84" width="22" height="10" rx="3" fill="#D9D2EE"/>
+  <g transform="translate(748 138)"><use href="#star" fill="#FFD166" class="a twinkle"/></g>
+  <g transform="translate(716 168) scale(.6)"><use href="#star" fill="#FF91A4" class="a twinkle" style="animation-delay:1s"/></g>
+  <text x="464" y="130" style="font-size:20px">←</text>
+  <text x="464" y="164" class="h2">Chia sẻ sở thích của bạn</text>
+  <text x="464" y="184" class="c">Ngân sách của bạn chỉ mình bạn thấy</text>
+
+  <g class="a rise" style="animation-delay:.2s">
+    <text x="464" y="214" class="lbl">Tên của bạn</text>
+    <rect x="460" y="222" width="320" height="44" rx="14" class="field"/><text x="476" y="250">Khánh</text>
+  </g>
+  <g class="a rise" style="animation-delay:.35s">
+    <text x="464" y="294" class="lbl">Ngân sách (mỗi người)</text>
+    <rect x="460" y="302" width="320" height="44" rx="14" class="field"/><text x="476" y="330">150.000 ₫</text>
+  </g>
+
+  <text x="464" y="374" class="lbl">Sở thích (chọn nhiều)</text>
+  <g class="a pop" style="animation-delay:.5s"><rect x="460" y="384" width="92" height="32" rx="16" class="cp"/><text x="506" y="405" class="m ct">Ăn uống ×</text></g>
+  <g class="a pop" style="animation-delay:.6s"><rect x="560" y="384" width="68" height="32" rx="16" class="cb"/><text x="594" y="405" class="m ct">Cafe ×</text></g>
+  <g class="a pop" style="animation-delay:.7s"><rect x="636" y="384" width="96" height="32" rx="16" class="cm"/><text x="684" y="405" class="m ct">Mua sắm ×</text></g>
+  <g class="a pop" style="animation-delay:.8s"><rect x="460" y="424" width="96" height="32" rx="16" class="cs"/><text x="508" y="445" class="m ct">Dạo phố ×</text></g>
+  <g class="a pop" style="animation-delay:.9s"><rect x="564" y="424" width="84" height="32" rx="16" class="chipo"/><text x="606" y="445" class="m ct">Check-in</text></g>
+  <rect x="656" y="424" width="68" height="32" rx="16" class="chipd"/><text x="690" y="445" class="m ct" style="fill:#6B4FE0">+ Thêm</text>
+
+  <text x="464" y="490" class="lbl">Món không thích</text>
+  <g class="a pop" style="animation-delay:1s"><rect x="460" y="500" width="92" height="32" rx="16" class="cx"/><text x="506" y="521" class="m ct">Hải sản ×</text></g>
+  <g class="a pop" style="animation-delay:1.1s"><rect x="560" y="500" width="88" height="32" rx="16" class="cx"/><text x="604" y="521" class="m ct">Đồ cay ×</text></g>
+  <g class="a pop" style="animation-delay:1.2s"><rect x="656" y="500" width="92" height="32" rx="16" class="cx"/><text x="702" y="521" class="m ct">Thịt mỡ ×</text></g>
+  <rect x="460" y="540" width="68" height="32" rx="16" class="chipd"/><text x="494" y="561" class="m ct" style="fill:#6B4FE0">+ Thêm</text>
+
+  <g class="a rise" style="animation-delay:1.3s">
+    <text x="464" y="606" class="lbl">Khoảng thời gian rảnh</text>
+    <rect x="460" y="614" width="320" height="44" rx="14" class="field"/><text x="476" y="642">17:00 – 22:00</text>
+  </g>
+  <g class="a pulse">
+    <rect x="460" y="700" width="320" height="52" rx="26" fill="url(#gb)"/>
+    <text x="620" y="732" class="m b" style="font-size:16px;fill:#fff">Gửi thông tin</text>
+  </g>
+  <rect x="570" y="822" width="100" height="4" rx="2" fill="#D9D2EE"/>
+
+  <!-- ============ 3. Kết quả ============ -->
+  <text x="840" y="52" class="b">3. Kết quả (bình chọn)</text>
+  <rect x="840" y="60" width="360" height="780" rx="36" fill="url(#g3)" class="frame"/>
+  <text x="864" y="92" class="c">9:41</text>
+  <rect x="1140" y="84" width="22" height="10" rx="3" fill="#D9D2EE"/>
+  <text x="864" y="130" style="font-size:20px">←</text>
+  <text x="896" y="130" class="h2">Kết quả cho nhóm</text>
+  <text x="864" y="154" class="c">Hội bạn Thứ Sáu · 6 người · 18/12, 17:00 – 22:00</text>
+
+  <rect x="856" y="176" width="328" height="500" rx="20" fill="#6B4FE0" opacity=".12"/>
+  <rect x="856" y="172" width="328" height="500" rx="20" class="card" style="stroke:#6B4FE0;stroke-width:1.5"/>
+  <g class="a pop" style="animation-delay:.2s"><rect x="872" y="186" width="176" height="24" rx="12" fill="#FFD166"/><text x="960" y="202" class="m b" style="font-size:11px">324 phiếu · nhiều nhất</text></g>
+  <g transform="translate(1160 198)"><use href="#star" fill="#FFD166" class="a twinkle"/></g>
+
+  <line x1="884" y1="244" x2="884" y2="388" class="line a drawl" style="animation-delay:.3s"/>
+  <g class="a pop" style="animation-delay:.4s"><circle cx="884" cy="244" r="7" fill="#FF91A4" class="dotc"/></g>
+  <g class="a pop" style="animation-delay:.7s"><circle cx="884" cy="292" r="7" fill="#FFD166" class="dotc"/></g>
+  <g class="a pop" style="animation-delay:1s"><circle cx="884" cy="340" r="7" fill="#A8C7FF" class="dotc"/></g>
+  <g class="a pop" style="animation-delay:1.3s"><circle cx="884" cy="388" r="7" fill="#75D9B0" class="dotc"/></g>
+
+  <g class="a rise" style="animation-delay:.4s"><text x="902" y="249" class="b" style="font-size:13px">17:00</text><text x="952" y="249" class="b" style="font-size:13px">Phở Khôi</text><text x="952" y="265" class="c">Ăn uống · 60.000 ₫</text></g>
+  <g class="a rise" style="animation-delay:.7s"><text x="902" y="297" class="b" style="font-size:13px">18:30</text><text x="952" y="297" class="b" style="font-size:13px">Cafe Lạ</text><text x="952" y="313" class="c">Cafe · 50.000 ₫</text></g>
+  <g class="a rise" style="animation-delay:1s"><text x="902" y="345" class="b" style="font-size:13px">20:00</text><text x="952" y="345" class="b" style="font-size:13px">Phố đi bộ Nguyễn Huệ</text><text x="952" y="361" class="c">Dạo phố · Miễn phí</text></g>
+  <g class="a rise" style="animation-delay:1.3s"><text x="902" y="393" class="b" style="font-size:13px">21:00</text><text x="952" y="393" class="b" style="font-size:13px">Chè Bà Bảy</text><text x="952" y="409" class="c">Ăn vặt · 30.000 ₫</text></g>
+
+  <rect x="872" y="428" width="296" height="96" rx="12" class="map"/>
+  <ellipse cx="1000" cy="470" rx="46" ry="16" fill="#C6DBFF"/><rect x="1060" y="440" width="90" height="26" rx="8" fill="#CDEBDD"/>
+  <polyline points="892,508 930,478 980,492 1030,458 1090,476 1140,446" class="route a drawl" style="animation-delay:1.6s"/>
+  <circle cx="892" cy="508" r="4" fill="#6B4FE0"/><circle cx="980" cy="492" r="4" fill="#6B4FE0"/><circle cx="1090" cy="476" r="4" fill="#6B4FE0"/>
+  <circle cx="1140" cy="446" r="7" fill="#FF91A4" class="a ring"/>
+  <circle cx="1140" cy="446" r="5" fill="#FF91A4" stroke="#fff" stroke-width="2"/>
+  <text x="884" y="444" class="c" style="font-size:10px">Bản đồ · ước tính</text>
+
+  <text x="872" y="550" class="b" style="font-size:12px">~25 phút đi bộ</text>
+  <text x="1168" y="550" class="e b" style="font-size:12px">~140.000 ₫/người</text>
+  <text x="872" y="565" class="c" style="font-size:10px">Ước tính</text>
+  <text x="1168" y="565" class="e c" style="font-size:10px">Ước tính</text>
+
+  <rect x="872" y="578" width="296" height="28" rx="14" fill="#EFEAFF"/>
+  <text x="1020" y="597" class="m" style="font-size:12px;fill:#6B4FE0">Rẻ hơn nhưng phải đi xa hơn</text>
+
+  <g class="a pulse"><rect x="872" y="618" width="296" height="44" rx="22" fill="url(#gb)"/><text x="1020" y="646" class="m b" style="font-size:15px;fill:#fff">Bình chọn</text></g>
+  <g transform="translate(1120 612)"><use href="#heart" fill="#FF91A4" class="a heartup"/></g>
+  <g transform="translate(1088 612)"><use href="#heart" fill="#FFD166" class="a heartup" style="animation-delay:.9s"/></g>
+  <g transform="translate(1146 612)"><use href="#heart" fill="#75D9B0" class="a heartup" style="animation-delay:1.7s"/></g>
+
+  <rect x="856" y="692" width="328" height="116" rx="20" fill="#FFF0F3" stroke="#FFD0D9" stroke-width="1.5"/>
+  <text x="872" y="720" class="b" style="font-size:13px">Đề xuất 2 · 213 phiếu</text>
+  <rect x="872" y="736" width="200" height="10" rx="5" fill="#FFD0D9" class="shim"/>
+  <rect x="872" y="756" width="260" height="10" rx="5" fill="#FFD0D9" class="shim" style="animation-delay:.3s"/>
+  <rect x="872" y="776" width="160" height="10" rx="5" fill="#FFD0D9" class="shim" style="animation-delay:.6s"/>
+  <rect x="970" y="824" width="100" height="4" rx="2" fill="#D9D2EE"/>
+
+  <!-- ============ 4. Đã chốt ============ -->
+  <text x="1240" y="52" class="b">4. Xác nhận kế hoạch</text>
+  <rect x="1240" y="60" width="360" height="780" rx="36" fill="url(#g4)" class="frame"/>
+  <text x="1264" y="92" class="c">9:41</text>
+  <rect x="1540" y="84" width="22" height="10" rx="3" fill="#D9D2EE"/>
+
+  <rect x="1290" y="110" width="9" height="14" rx="2" fill="#FF91A4" class="a conf" style="animation-delay:-.2s"/>
+  <rect x="1330" y="104" width="8" height="12" rx="2" fill="#6B4FE0" class="a conf" style="animation-delay:-1.4s;animation-duration:4.4s"/>
+  <rect x="1366" y="112" width="10" height="10" rx="5" fill="#FFD166" class="a conf" style="animation-delay:-2.2s"/>
+  <rect x="1404" y="102" width="8" height="14" rx="2" fill="#75D9B0" class="a conf" style="animation-delay:-.8s;animation-duration:4.1s"/>
+  <rect x="1440" y="110" width="9" height="13" rx="2" fill="#A8C7FF" class="a conf" style="animation-delay:-3s"/>
+  <rect x="1476" y="104" width="10" height="10" rx="5" fill="#FF91A4" class="a conf" style="animation-delay:-1.9s;animation-duration:4.6s"/>
+  <rect x="1512" y="112" width="8" height="12" rx="2" fill="#FFD166" class="a conf" style="animation-delay:-.4s"/>
+  <rect x="1548" y="106" width="9" height="13" rx="2" fill="#6B4FE0" class="a conf" style="animation-delay:-2.6s;animation-duration:4.2s"/>
+  <rect x="1308" y="118" width="8" height="12" rx="2" fill="#75D9B0" class="a conf" style="animation-delay:-3.3s"/>
+  <rect x="1384" y="100" width="10" height="10" rx="5" fill="#6B4FE0" class="a conf" style="animation-delay:-1.1s;animation-duration:4.8s"/>
+  <rect x="1458" y="116" width="8" height="12" rx="2" fill="#FF91A4" class="a conf" style="animation-delay:-2.9s"/>
+  <rect x="1530" y="100" width="9" height="13" rx="2" fill="#A8C7FF" class="a conf" style="animation-delay:-.1s;animation-duration:4.3s"/>
+
+  <circle cx="1420" cy="150" r="36" fill="#75D9B0" class="a ring"/>
+  <g class="a pop"><circle cx="1420" cy="150" r="36" fill="#75D9B0"/></g>
+  <path d="M1403 150 l12 12 l22 -24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="chk"/>
+  <g transform="translate(1356 168)"><use href="#star" fill="#FF91A4" class="a twinkle"/></g>
+  <g transform="translate(1486 132) scale(.8)"><use href="#star" fill="#6B4FE0" class="a twinkle" style="animation-delay:.9s"/></g>
+
+  <text x="1420" y="222" class="m h1">Đã chốt kèo!</text>
+  <text x="1420" y="244" class="m c">Cả nhóm đã chọn lịch trình này</text>
+
+  <rect x="1256" y="270" width="328" height="330" rx="20" fill="#6B4FE0" opacity=".1"/>
+  <rect x="1256" y="266" width="328" height="330" rx="20" class="card"/>
+  <line x1="1284" y1="306" x2="1284" y2="450" class="line a drawl"/>
+  <g class="a pop" style="animation-delay:.2s"><circle cx="1284" cy="306" r="7" fill="#FF91A4" class="dotc"/></g>
+  <g class="a pop" style="animation-delay:.5s"><circle cx="1284" cy="354" r="7" fill="#FFD166" class="dotc"/></g>
+  <g class="a pop" style="animation-delay:.8s"><circle cx="1284" cy="402" r="7" fill="#A8C7FF" class="dotc"/></g>
+  <g class="a pop" style="animation-delay:1.1s"><circle cx="1284" cy="450" r="7" fill="#75D9B0" class="dotc"/></g>
+  <g class="a rise" style="animation-delay:.2s"><text x="1302" y="311" class="b" style="font-size:13px">17:00</text><text x="1352" y="311" class="b" style="font-size:13px">Phở Khôi</text></g>
+  <g class="a rise" style="animation-delay:.5s"><text x="1302" y="359" class="b" style="font-size:13px">18:30</text><text x="1352" y="359" class="b" style="font-size:13px">Cafe Lạ</text></g>
+  <g class="a rise" style="animation-delay:.8s"><text x="1302" y="407" class="b" style="font-size:13px">20:00</text><text x="1352" y="407" class="b" style="font-size:13px">Phố đi bộ Nguyễn Huệ</text></g>
+  <g class="a rise" style="animation-delay:1.1s"><text x="1302" y="455" class="b" style="font-size:13px">21:00</text><text x="1352" y="455" class="b" style="font-size:13px">Chè Bà Bảy</text></g>
+  <rect x="1272" y="478" width="296" height="70" rx="12" class="map"/>
+  <ellipse cx="1400" cy="508" rx="46" ry="14" fill="#C6DBFF"/>
+  <polyline points="1292,534 1340,508 1400,522 1460,498 1520,512 1550,492" class="route a drawl" style="animation-delay:1.4s"/>
+  <circle cx="1292" cy="534" r="4" fill="#6B4FE0"/><circle cx="1400" cy="522" r="4" fill="#6B4FE0"/>
+  <circle cx="1550" cy="492" r="5" fill="#FF91A4" stroke="#fff" stroke-width="2"/>
+  <text x="1420" y="576" class="m c">~25 phút đi bộ · ~140.000 ₫/người · Ước tính</text>
+
+  <g class="a pulse"><rect x="1260" y="630" width="320" height="52" rx="26" fill="url(#gb)"/><text x="1420" y="662" class="m b" style="font-size:16px;fill:#fff">Chia sẻ kế hoạch</text></g>
+  <rect x="1260" y="696" width="320" height="48" rx="24" fill="#fff" stroke="#6B4FE0" stroke-width="1.5"/>
+  <text x="1420" y="726" class="m b" style="font-size:15px;fill:#6B4FE0">Về trang nhóm</text>
+  <rect x="1370" y="822" width="100" height="4" rx="2" fill="#D9D2EE"/>
+
+  <rect x="40" y="860" width="1560" height="44" rx="12" fill="#fff" opacity=".8"/>
+  <text x="60" y="887" style="font-size:12px">Hoạt ảnh: xuất hiện trượt lên, chip bật ra, timeline vẽ dần, tuyến đường vẽ dần, tim bay khi bình chọn, confetti khi chốt kế hoạch · tự tắt khi người dùng bật “giảm chuyển động” · chi phí luôn có nhãn “Ước tính”.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4YjY4MDU4ZS1jOWUwLTRiMTYtYTI0Ni0xZTA5MmI5N2YyM2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLZD6OGaZKvvOxmkpjFDu6oAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3NTFjYmY2NC04YWQ5LTRhOGUtOTRkNS0xZDRjNjRlYmQ2ZTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNot+gjEM+MuFR2QHJywI0e3gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1UYtaifkh8u9SBLB6Zcz0lKLElipwS7G5wSwh1OhVHKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK++4KD8ajaFfwd4587WZ10AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBTtNIxtM9vnf6HztC2T31/Z9f3HEtsyo7249RaxhuaWZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVsPZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhiNjgwNThlLWM5ZTAtNGIxNi1hMjQ2LTFlMDkyYjk3ZjIzYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQzZmNiMDE3LWI2YjktNDYyNy1iMTJlLWY2YWY0ZmUxNGIxYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDVRi1qJ+SHy71IEsHplzPSUosSWKnBLsbnBLCHU6FUcqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggV0jD3qHSj+VX0fUwa1OId7pCDpKvhAba5BGmOBBsY8+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2CWEjjQ+5yaX6yq6Ed13HWJZjvjoDS7i5WnRAOc4B7Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDnNH/+mRle5E+J/zggr0SA+/uqEmozFHCwCB0OUaKoF5WkAGsE3zn+tONsXn8ghB5SuayzKuq4dHwyfd2n+NeY=</c2pa:manifest></metadata></svg>
