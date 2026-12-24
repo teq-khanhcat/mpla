@@ -37,7 +37,7 @@ Reservations, payments, real-time crowd levels, multiple cities, in-app chat, na
 - If the model fails or hits its quota: show an error, keep the entered data, allow retry.
 
 ## 7. Data
-About 50 real places: name, category, coordinates, price level per person, opening hours, suitable group size, food/interest tags, source, date checked.
+About 50 real places: name, category, coordinates, price level per person, opening hours, suitable group size, food/interest tags, source, date checked. Provenance: each place keeps its source and date checked, researched values have evidence URLs in the review file, and a human approves every row before import. See `places-data.md`.
 
 ## 8. Constraints
 - About 2 weeks.

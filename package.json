@@ -8,6 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
+    "places:import": "tsx scripts/import-places.ts",
+    "places:suggest": "tsx scripts/suggest-queue.ts",
+    "places:finalize": "tsx scripts/finalize-places.ts",
+    "places:collect": "tsx scripts/collect-candidates.ts",
     "try:model": "tsx scripts/try-model.ts",
     "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
     "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts"
@@ -18,6 +22,7 @@
     "@google/genai": "^3.12.0",
     "@mui/material": "^9.6.0",
     "@mui/material-nextjs": "^9.6.0",
+    "csv-parse": "^7.0.3",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.3",
     "postgres": "^4.3.0",

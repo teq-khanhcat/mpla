@@ -10,7 +10,9 @@ Work from top to bottom. A task is done when it meets its criteria, tests and li
 
 ## Phase 2: Core
 - [ ] **T4. Database and schema** following `architecture.md`. Done when: migrations run on an empty database.
-- [ ] **T5. Places:** import 50 places from CSV through `src/lib/places.ts`. Done when: bad rows are reported and each place has a source and date checked.
+- [ ] **T5. Places:** import 50 places from CSV through `src/lib/places.ts`. Done when: bad rows are reported and each place has a source and date checked. Needs T5c's output (`data/places.csv`) for real data.
+- [ ] **T5d. Widen the OSM collector.** Done when: the draft includes snack, shopping and walk rows, `opening_hours` is optional, the report shows per-category counts, tests pass, and the owner has rerun the collector and regenerated the queue.
+- [ ] **T5c. AI-assisted place research with human approval.** Done when: `pnpm places:suggest` builds a queue that the owner approved; `data/places.review.csv` has researched rows with source, evidence URLs and confidence (empty cells explained, nothing invented); `pnpm places:finalize` keeps only approved rows and is tested; lint, type-check, test and build pass.
 - [ ] **T6. Filtering and validation:** budget, opening hours, group size, food to avoid, travel time. Done when: each condition and edge case has a test.
 - [ ] **T7. Group creation with invite and organizer links.** Done when: tokens are stored as designed and an invalid link shows a not-found page.
 - [ ] **T8. Preference form.** Done when: several people can submit and nobody sees another person's budget.

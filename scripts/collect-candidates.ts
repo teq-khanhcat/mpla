@@ -3,21 +3,14 @@ import path from "node:path";
 import {
   buildOverpassQuery,
   collectPlaces,
+  DISTRICT_1_BBOX,
   overpassResponseSchema,
   SKIP_REASONS,
   todayInHoChiMinh,
   toCsv,
-  type BoundingBox,
+  type ReportCategory,
   type SkipReason,
 } from "../src/lib/osm-places";
-
-// Edit these four numbers to change the search area (decimal degrees).
-const DISTRICT_1_BBOX: BoundingBox = {
-  southLat: 10.76,
-  westLng: 106.683,
-  northLat: 10.795,
-  eastLng: 106.715,
-};
 
 const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 const USER_AGENT = "mpla-group-outing-planner/0.1 (places candidate collector; one-off request)";
@@ -27,7 +20,6 @@ const RAW_PATH = path.join("data", "raw", "overpass.json");
 const DRAFT_PATH = path.join("data", "places.draft.csv");
 
 const SKIP_LABELS: Record<SkipReason, string> = {
-  unconvertibleHours: "opening_hours cannot be converted safely",
   duplicateName: "duplicate name",
   outsideBbox: "outside bbox (or no coordinates)",
   missingName: "missing name",
@@ -94,12 +86,27 @@ async function main(): Promise<void> {
   await mkdir(path.dirname(DRAFT_PATH), { recursive: true });
   await writeFile(DRAFT_PATH, toCsv(report.places), "utf8");
 
-  console.log(`Found: ${String(report.foundCount)}`);
   console.log(`Written to ${DRAFT_PATH}: ${String(report.places.length)}`);
-  console.log("Skipped:");
-  for (const reason of SKIP_REASONS) {
-    console.log(`  ${SKIP_LABELS[reason]}: ${String(report.skipped[reason])}`);
+  console.log("");
+  const categories = Object.keys(report.stats) as ReportCategory[];
+  const rows = categories.map((category) => {
+    const entry = report.stats[category];
+    const skipped = SKIP_REASONS.filter((reason) => entry.skipped[reason] > 0)
+      .map((reason) => `${SKIP_LABELS[reason]}=${String(entry.skipped[reason])}`)
+      .join(", ");
+    return [
+      category,
+      String(entry.found),
+      String(entry.keptWithHours),
+      String(entry.keptWithoutHours),
+      skipped || "-",
+    ];
+  });
+  const table = [["category", "found", "kept with hours", "kept without hours", "skipped (by reason)"], ...rows];
+  for (const row of table) {
+    console.log(row.map((cell, index) => cell.padEnd(index === 4 ? 0 : [10, 7, 17, 20][index])).join(" ").trimEnd());
   }
+  console.log(`\nTotal found: ${String(report.foundCount)}`);
 }
 
 main().catch((error: unknown) => {

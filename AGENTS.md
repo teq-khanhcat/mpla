@@ -30,7 +30,7 @@ A group outing planner. Next.js (App Router), TypeScript, Postgres, Gemini API, 
 - Put API keys, tokens or passwords in code or logs.
 - Return another member's budget to the client.
 - Send member names or individual budgets in a prompt.
-- Add places yourself or make up place data.
+- Never invent place data. Place facts may only come from the documented research workflow with evidence URLs and my approval.
 - Edit a test just to make it pass.
 - Add libraries or change the schema without approval.
 - Use paid services.

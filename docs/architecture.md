@@ -81,7 +81,17 @@ An organizer who wants to vote also joins as a member.
 ## 8. Model failure
 Set a timeout, return an error message, keep the data. For demos, use a sample group with a saved itinerary.
 
-## 9. Open decisions
+## 9. Data pipeline
+```
+OpenStreetMap -> data/places.draft.csv
+  -> pnpm places:suggest -> data/research-queue.txt (owner approves)
+  -> research with evidence -> data/places.review.csv (owner sets approved=yes)
+  -> pnpm places:finalize -> data/places.csv
+  -> pnpm places:import (--apply) -> Postgres
+```
+Parsing and validation live in `src/lib/places.ts`; the model is not used to produce place data.
+
+## 10. Open decisions
 - Travel time estimation formula.
 - Specific model and quota.
 - How long group data is kept.
