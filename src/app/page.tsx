@@ -3,17 +3,30 @@
 import { useState } from "react";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { ChipSelect, type ChipOption } from "@/components/ChipSelect";
 import { FormField } from "@/components/FormField";
+import { OutlineButton } from "@/components/OutlineButton";
 import { PageLayout } from "@/components/PageLayout";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { SectionCard } from "@/components/SectionCard";
 import { createItinerary, type Itinerary } from "@/lib/planner";
+
+const initialInterestOptions = [
+  { label: "Ăn uống", tone: "peach" },
+  { label: "Cà phê", tone: "butter" },
+  { label: "Mua sắm", tone: "mint" },
+  { label: "Đi dạo", tone: "sky" },
+] satisfies readonly ChipOption[];
 
 export default function Home() {
   const [budget, setBudget] = useState("150000");
   const [date, setDate] = useState("");
   const [startTime, setStartTime] = useState("17:00");
   const [endTime, setEndTime] = useState("21:00");
+  const [interestOptions, setInterestOptions] = useState<ChipOption[]>([
+    ...initialInterestOptions,
+  ]);
+  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
   const [itinerary, setItinerary] = useState<Itinerary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,6 +52,25 @@ export default function Home() {
       }
       setIsSubmitting(false);
     }, 250);
+  }
+
+  function handleAddInterest() {
+    setInterestOptions((currentOptions) =>
+      currentOptions.some((option) => option.label === "Khác")
+        ? currentOptions
+        : [...currentOptions, { label: "Khác" }],
+    );
+  }
+
+  function handleReset() {
+    setBudget("150000");
+    setDate("");
+    setStartTime("17:00");
+    setEndTime("21:00");
+    setInterestOptions([...initialInterestOptions]);
+    setSelectedInterests([]);
+    setItinerary(null);
+    setError(null);
   }
 
   return (
@@ -92,9 +124,24 @@ export default function Home() {
                 slotProps={{ inputLabel: { shrink: true } }}
               />
             </Stack>
-            <PrimaryButton isLoading={isSubmitting} type="submit">
-              Tạo lịch trình
-            </PrimaryButton>
+            <ChipSelect
+              label="Sở thích (bản xem trước)"
+              options={interestOptions}
+              onAdd={handleAddInterest}
+              onChange={setSelectedInterests}
+              value={selectedInterests}
+            />
+            <Typography color="text.secondary" variant="caption">
+              Lựa chọn sở thích chỉ minh họa giao diện; lịch trình mẫu hiện dùng ngân sách và thời gian.
+            </Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+              <PrimaryButton isLoading={isSubmitting} type="submit">
+                Tạo lịch trình
+              </PrimaryButton>
+              <OutlineButton disabled={isSubmitting} onClick={handleReset} type="button">
+                Đặt lại
+              </OutlineButton>
+            </Stack>
           </Stack>
         </SectionCard>
       </form>

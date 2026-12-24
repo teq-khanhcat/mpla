@@ -3,13 +3,13 @@
 Work from top to bottom. A task is done when it meets its criteria, tests and lint pass, and it is committed.
 
 ## Phase 1: Thin slice
-- [ ] **T1. Initialize the project** (Next.js, strict TypeScript, lint, Vitest, `.env.example`). Done when: `npm run dev` and `npm test` work.
+- [x] **T1. Initialize the project** (Next.js, strict TypeScript, lint, Vitest, `.env.example`). Done when: `npm run dev` and `npm test` work.
 - [ ] **T2. Try a model call** through `src/lib/model.ts`. Done when: a Vietnamese input returns JSON matching the Zod schema, and errors and timeouts are handled.
 - [x] **T2b. Visual foundation.** Done when: `src/theme.ts` holds the palette, typography and shape from `docs/design.md`; Be Vietnam Pro loads through `next/font`; PageLayout, SectionCard, PrimaryButton, OutlineButton, FormField and ChipSelect exist in `src/components/`; the home page uses these; lint, type-check, test and build pass.
-- [ ] **T3. End-to-end slice** with 5 sample places. Done when: entering a budget and time shows one itinerary on screen.
+- [x] **T3. End-to-end slice** with 5 sample places. Done when: entering a budget and time shows one itinerary on screen.
 
 ## Phase 2: Core
-- [ ] **T4. Database and schema** following `architecture.md`. Done when: migrations run on an empty database.
+- [x] **T4. Database and schema** following `architecture.md`. Done when: migrations run on an empty database.
 - [ ] **T5. Places:** import 50 places from CSV through `src/lib/places.ts`. Done when: bad rows are reported and each place has a source and date checked. Needs T5c's output (`data/places.csv`) for real data.
 - [ ] **T5d. Widen the OSM collector.** Done when: the draft includes snack, shopping and walk rows, `opening_hours` is optional, the report shows per-category counts, tests pass, and the owner has rerun the collector and regenerated the queue.
 - [ ] **T5c. AI-assisted place research with human approval.** Done when: `pnpm places:suggest` builds a queue that the owner approved; `data/places.review.csv` has researched rows with source, evidence URLs and confidence (empty cells explained, nothing invented); `pnpm places:finalize` keeps only approved rows and is tested; lint, type-check, test and build pass.
